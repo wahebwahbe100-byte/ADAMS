@@ -99,9 +99,9 @@ details p{margin:10px 0 0 34px;font-size:17.5px;line-height:1.55;letter-spacing:
 .services .headline{margin:21px 0 12px}
 .services p{font-size:17.5px;line-height:1.55;text-wrap:pretty}
 .services .arr{width:26px;height:26px}
-@font-face{font-family:Inter;src:url(fonts/inter.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(fonts/inter-b.woff) format("woff");font-weight:700;font-display:swap}
-@font-face{font-family:Barlow;src:url(fonts/barlow-b.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2"),url(fonts/inter.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(fonts/inter-b.woff2) format("woff2"),url(fonts/inter-b.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(fonts/barlow-b.woff2) format("woff2"),url(fonts/barlow-b.woff) format("woff");font-weight:700;font-display:swap}
 :root{--accent:#ffbf00;--ink:#131416;--night:#191b1e;--light:#f5f5f3;--title:Barlow,"Arial Narrow",sans-serif;--pad:clamp(3.2rem,5vw,5.75rem);--wide:88.4%;--head:clamp(6.5rem,8.5vw,8rem)}
 html,body{width:auto;font-size:100%}html{scroll-behavior:smooth;scroll-padding-top:var(--head)}
 body{font-size:1.125rem;letter-spacing:-.014em}
@@ -364,14 +364,14 @@ form button.btn{width:100%}.privacy{font-size:.92rem}
   color:#f6f7f8;
   text-shadow:0 1px 5px #0006;
 }
-.herocopy p {
+.herocopy :is(p,h1) {
   margin:var(--description-space) 0 0;
   color:#e5eff7;
   font:400 .9375rem/1.8 Inter,sans-serif;
   text-wrap:balance;
   text-shadow:0 1px 5px #0006;
 }
-[data-scene="bagger"] .herocopy p {line-height:1.7;max-width:22rem}
+[data-scene="bagger"] .herocopy :is(p,h1) {line-height:1.7;max-width:22rem}
 .hero-note {
   order:1;
   display:flex;
@@ -501,8 +501,8 @@ form button.btn{width:100%}.privacy{font-size:.92rem}
   .hero {--control:40px;--bar-bottom:.75rem}
   .slide .wrap {padding-block:1.5rem 4.875rem}
   .slide .herocopy {--kicker-space:.95rem;--description-space:.875rem;--button-space:1rem}
-  .herocopy p {max-width:36vw;font-size:.875rem;line-height:1.55}
-  [data-scene="bagger"] .herocopy p {line-height:1.55}
+  .herocopy :is(p,h1) {max-width:36vw;font-size:.875rem;line-height:1.55}
+  [data-scene="bagger"] .herocopy :is(p,h1) {line-height:1.55}
   .slide .btn:not(.outline) {padding:.75rem 1.125rem;min-height:2.875rem;gap:.875rem}
   .hero-note {margin-top:.75rem}
 }
@@ -511,7 +511,7 @@ form button.btn{width:100%}.privacy{font-size:.92rem}
   .slide .herocopy {--kicker-space:.75rem;--description-space:.75rem;--button-space:.875rem}
   .slide .btn:not(.outline) {font-size:.75rem;padding-inline:.875rem;gap:.5rem;min-height:2.75rem}
   .hero-note {font-size:.625rem;gap:.375rem;margin-top:.625rem}
-  .herocopy p {max-width:39vw;font-size:.84rem}
+  .herocopy :is(p,h1) {max-width:39vw;font-size:.84rem}
 }
 @media (min-width:861px) and (min-aspect-ratio:19/10) {
   .slide .wrap {padding-block:clamp(1.25rem,2.1vw,3rem) clamp(5rem,5.9vw,6.8rem)}
@@ -567,7 +567,7 @@ form button.btn{width:100%}.privacy{font-size:.92rem}
   .hero .eyebrow {font-size:9px;letter-spacing:.15em;gap:10px}
   .hero .eyebrow i {width:25px}
   .hero .big {font-size:clamp(39px,10.7vw,62px);line-height:1.05}
-  .herocopy p {max-width:min(68vw,330px);font-size:13px;line-height:1.85;text-wrap:balance}
+  .herocopy :is(p,h1) {max-width:min(68vw,330px);font-size:13px;line-height:1.85;text-wrap:balance}
   .slide .actions {flex-direction:column;align-items:flex-start;gap:2px}
   .slide .btn:not(.outline) {padding:13px 19px;min-height:49px;gap:20px;font-size:12px}
   .slide .outline {
@@ -586,7 +586,7 @@ form button.btn{width:100%}.privacy{font-size:.92rem}
   }
   [data-scene="bagger"] .eyebrow {font-size:8px;letter-spacing:.14em}
   [data-scene="bagger"] .big {font-size:clamp(32px,8.3vw,42px)}
-  [data-scene="bagger"] .herocopy p {max-width:min(56vw,260px);font-size:13px;line-height:1.65}
+  [data-scene="bagger"] .herocopy :is(p,h1) {max-width:min(56vw,260px);font-size:13px;line-height:1.65}
   [data-scene="bagger"] .outline {display:none}
   .hero-note {font-size:9px;gap:8px;margin-top:16px}
   .count {font-size:9px;letter-spacing:.05em}
@@ -599,10 +599,10 @@ form button.btn{width:100%}.privacy{font-size:.92rem}
   .hero {--hero-limit:610px;--gutter:16px;--control-gap:4px}
   .hero .eyebrow {font-size:8px}
   .hero .big {font-size:38px}
-  .herocopy p {font-size:12px}
+  .herocopy :is(p,h1) {font-size:12px}
   [data-scene="bagger"] .herocopy {max-width:280px}
   [data-scene="bagger"] .big {font-size:30px}
-  [data-scene="bagger"] .herocopy p {max-width:198px}
+  [data-scene="bagger"] .herocopy :is(p,h1) {max-width:198px}
   .pagination {gap:9px}
   .tracks button {width:25px}
 }
@@ -1150,7 +1150,7 @@ form button.btn{width:100%}.privacy{font-size:.92rem}
     animation:rise .9s var(--ease-out) both;
   }
   .slide.show .big {animation-delay:.1s}
-  .slide.show p {animation-delay:.19s}
+  .slide.show :is(p,h1) {animation-delay:.19s}
   .slide.show .actions > .btn {animation-delay:.28s}
   .slide.show .hero-note {animation-delay:.37s}
   .subcopy > *,.legal > :is(.eyebrow,h1) {
@@ -1192,4 +1192,70 @@ form button.btn{width:100%}.privacy{font-size:.92rem}
 @media print {
   .slidebar:not([hidden]) {display:none}
   .slide:not(.show) {display:none}
+}
+
+/* Keep the service heading in the original caption style. */
+.herocopy h1 {text-transform:none}
+.faq details a:hover {color:#111}
+
+/* Contact links use the same type and colours as the existing contact column. */
+.footer-contact a.footer-phone {
+  color:inherit;
+  font-weight:600;
+  min-height:2.22em;
+  gap:.58em;
+  margin-top:.32rem;
+  white-space:nowrap;
+}
+.footer-contact .footer-phone svg {width:1.04em;height:1.04em;color:var(--accent)}
+.footer-contact .footer-phone + a {margin-top:0;min-height:2.22em}
+.footer-contact a.footer-phone:hover {color:var(--accent)}
+.direct-contact,.provider-info {font-style:normal}
+.direct-contact {
+  margin-top:1.04rem;
+  display:grid;
+  justify-items:start;
+  gap:.38rem;
+  font-size:clamp(.97rem,1.3vw,1.18rem);
+  line-height:1.5;
+}
+.direct-contact > * {display:flex;align-items:flex-start;gap:.77em;max-width:100%;overflow-wrap:anywhere}
+.direct-contact svg {margin-top:.22em;width:1.08em;height:1.08em;flex:none;color:var(--accent)}
+.direct-contact a {padding-block:.18rem}
+.direct-contact a:hover,.direct-contact a:focus-visible {text-decoration:underline;text-underline-offset:.2em}
+.direct-contact .direct-phone {color:var(--accent);font-weight:700;letter-spacing:0}
+.direct-contact .direct-phone span {font-size:1.14em;line-height:1.33}
+.direct-contact div {color:#e4e6e9;margin-top:.25em}
+.direct-contact strong {color:#fff;font-weight:600}
+.legal .provider-info {line-height:1.6;color:#373a3f}
+.legal p a {text-decoration:underline;text-decoration-color:#c99500;text-underline-offset:.2em;overflow-wrap:anywhere}
+.legal p a:hover {text-decoration-color:currentColor}
+@media (max-width:860px) {
+  .direct-contact {font-size:.98rem;gap:.27rem;margin-top:.85rem}
+  .direct-contact a {padding-block:.3rem}
+}
+
+.footer-contact a.footer-email {
+  font-size:clamp(.895rem,1.08vw,1.055rem);
+  margin:0;
+  gap:.58em;
+  max-width:100%;
+  color:inherit;
+  font-weight:400;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  min-height:2.1em;
+}
+.footer-contact a.footer-email svg {width:1.04em;height:1.04em;color:var(--accent)}
+.footer-contact .footer-email + a {margin-top:.25em;min-height:2.22em}
+.footer-contact a.footer-email:hover {color:var(--accent)}
+.draft .email-draft {background:var(--accent);color:var(--ink);margin-right:.45rem}
+.draft .btn {margin-top:.55rem;max-width:100%}
+@media(min-width:901px) and (max-width:1080px) {
+  .footer-contact a.footer-email {font-size:.865rem}
+  .footer-contact .footer-email svg {display:none}
+}
+@media(max-width:500px){
+  .footer-contact a.footer-email {font-size:.96rem}
+  .draft .btn {width:100%;margin-right:0}
 }

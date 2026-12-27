@@ -1,6 +1,12 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+// Direct file previews need the filename, hosted links use the canonical directory.
+if (location.protocol === 'file:') {
+  for (const link of $$('a[href="./"], a[href^="./#"]')) {
+    link.setAttribute('href', 'index.html' + link.getAttribute('href').slice(2));
+  }
+}
 const menu=$('#menu'), hamburger=$('#hamburger');
 const servicesMenu=menu.querySelector('.drop');
 const servicesLink=servicesMenu.querySelector('.ddtoggle');
@@ -358,34 +364,56 @@ updateContact();
 window.addEventListener('pageshow',updateContact);
 
 function report(text,err=false){notice.textContent=text;notice.classList.toggle('error',err)}
-const offline=()=>report('Vorschau – Sie können Ihre Anfrage als Textdatei speichern. Es wird nichts gesendet.')
-if(location.protocol==='file:'||window.adamsPreview)offline()
+const recipient = document.querySelector('.direct-contact a[href^="mailto:"]').getAttribute('href');
+function offline() {
+  canPost=false;
+  submit.querySelector('span').textContent='E-Mail vorbereiten';
+  report('Sie senden die vorbereitete Anfrage in Ihrem E-Mail-Programm.');
+}
+function showDraft(v, failure=false) {
+  const info=['ADAMS ABBRUCH','Anfrage – '+v.service,'','Name: '+v.name,'E-Mail: '+v.email,'Einsatzort: '+v.city,'',v.message].join('\r\n');
+  draft.hidden=false;
+  draft.querySelector('pre').textContent=info;
+  const composer=draft.querySelector('.email-draft');
+  const subject=encodeURIComponent('Projektanfrage – '+v.service);
+  const target=recipient+'?subject='+subject+'&body='+encodeURIComponent(info);
+  const long=target.length>1900;
+  composer.href=long?recipient+'?subject='+subject:target;
+  draft.querySelector('button').onclick=()=>{
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob([info],{type:'text/plain;charset=utf-8'}));
+    link.download='ADAMS-Anfrage.txt';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+  };
+  report((failure?'Der Versand konnte nicht bestätigt werden. ':'')+
+    (long?'Kopieren Sie den Text unten in Ihre E-Mail oder fügen Sie die Textdatei an.':'Öffnen Sie den Entwurf und senden Sie ihn in Ihrem E-Mail-Programm.'),failure);
+}
+if(location.protocol==='file:'||window.adamsPreview) offline();
 else fetch('anfrage.php?status=1',{headers:{Accept:'application/json'},cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
- if(data?.ready===true){canPost=true;submit.querySelector('span').textContent='Anfrage senden';report('')}else offline()
-}).catch(offline)
-form.addEventListener('input',e=>{e.target.setCustomValidity('');draft.hidden=true;if(canPost)report('')})
+  if(data?.ready===true){canPost=true;submit.querySelector('span').textContent='Anfrage senden';report('')}else offline();
+}).catch(offline);
+form.addEventListener('input',e=>{e.target.setCustomValidity('');draft.hidden=true;if(canPost)report('');else offline()});
 form.addEventListener('submit',async e=>{
- e.preventDefault()
- for(const key of ['name','email','city','message']){
-  const field=form.elements[key];if(field.value.trim().length<(key==='message'?5:1)){field.setCustomValidity('Bitte prüfen Sie Ihre Eingabe.');field.reportValidity();return}
- }
- const body=new FormData(form),v=Object.fromEntries(body);
- if(!canPost){
- const info=['ADAMS ABBRUCH','Anfrage – '+v.service,'','Name: '+v.name,'E-Mail: '+v.email,'Einsatzort: '+v.city,'',v.message].join('\n')
- draft.hidden=false;draft.querySelector('pre').textContent=info
- draft.querySelector('button').onclick=()=>{
- const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([info],{type:'text/plain;charset=utf-8'}));link.download='ADAMS-Anfrage.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)}
- report('Ihr Entwurf ist fertig. Es wurde keine Anfrage gesendet.')
- return
- }
- submit.disabled=true;report('Anfrage wird übermittelt …')
- try{
- const response=await fetch('anfrage.php',{method:'POST',headers:{Accept:'application/json'},body})
- const data=await response.json()
- if(!response.ok||!data?.ok)throw new Error()
- form.reset();generatedText='';updateContact()
- report('Vielen Dank! Ihre Anfrage wurde unter '+data.reference+' gespeichert.')
- }catch{report('Die Übermittlung konnte nicht bestätigt werden. Ihre Angaben bleiben im Formular erhalten.',true)}
- finally{submit.disabled=false}
-})
+  e.preventDefault();
+  if(submit.disabled)return;
+  for(const key of ['name','email','city','message']){
+    const field=form.elements[key];
+    if(field.value.trim().length<(key==='message'?5:1)){field.setCustomValidity('Bitte prüfen Sie Ihre Eingabe.');field.reportValidity();return}
+  }
+  const body=new FormData(form),v=Object.fromEntries(body);
+  if(!canPost){showDraft(v);return}
+  submit.disabled=true;
+  draft.hidden=true;
+  report('Anfrage wird übermittelt …');
+  try {
+    const response=await fetch('anfrage.php',{method:'POST',headers:{Accept:'application/json'},body});
+    if(response.status===429){report('Zu viele Anfragen. Bitte warten Sie einige Minuten oder rufen Sie uns an.',true);return}
+    const data=await response.json();
+    if(!response.ok||!data?.ok)throw new Error();
+    form.reset();generatedText='';updateContact();
+    report('Vielen Dank! Ihre Anfrage wurde zum Versand übergeben. Vorgang '+data.reference+'.');
+  }catch{showDraft(v,true)}
+  finally{submit.disabled=false}
+});
 })();
